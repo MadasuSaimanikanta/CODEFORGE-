@@ -35,7 +35,7 @@ function ChatAi({problem}) {
 
         try {
             // console.log("before sending request");
-            const response = await fetch("http://localhost:3000/ai/chat", {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/ai/chat`, {
                 method: "POST",
                 credentials: "include",
                 headers: {

@@ -7,6 +7,7 @@ const {
   logout,
   adminRegister,
   deleteProfile,
+  createDemoUser,
 } = require("../controllers/userAuthent");
 const userMiddleware = require("../middleware/userMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
@@ -29,6 +30,7 @@ authRouter.get("/check", userMiddleware, (req, res) => {
     message: "Valid User",
   });
 });
+authRouter.post("/demo",createDemoUser);
 
 // login
 // logout
