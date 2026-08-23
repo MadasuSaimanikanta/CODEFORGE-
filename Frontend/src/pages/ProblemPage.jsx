@@ -169,7 +169,7 @@ const ProblemPage = () => {
         <div className="tabs tabs-bordered bg-base-200 px-4">
           <div className="flex">
             <NavLink to="/" className="btn btn-ghost text-xl">
-              LeetCode
+              CodeForge
             </NavLink>
           </div>
           <button

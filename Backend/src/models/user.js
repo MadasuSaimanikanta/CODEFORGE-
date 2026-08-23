@@ -5,7 +5,7 @@ const userSchema = new Schema(
   {
     firstName: {
       type: String,
-      require: true,
+      required: true,
       minLength: 3,
       maxLength: 20,
     },
@@ -16,7 +16,7 @@ const userSchema = new Schema(
     },
     emailId: {
       type: String,
-      require: true,
+      required: true,
       unique: true,
       trim: true,
       lowercase: true,
@@ -45,10 +45,23 @@ const userSchema = new Schema(
       type: String,
       required: true,
     },
+    isDemo: {
+      type: Boolean,
+      default: false,
+    },
+    demoExpiresAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
   },
+);
+
+userSchema.index(
+  { demoExpiresAt: 1 },
+  { expireAfterSeconds: 0 }
 );
 
 userSchema.post("findOneAndDelete", async function (userInfo) {

@@ -40,7 +40,7 @@ function Login() {
       {/* Added bg for contrast */}
       <div className="card w-96 bg-base-100 shadow-xl">
         <div className="card-body">
-          <h2 className="card-title justify-center text-3xl mb-6">Leetcode</h2>{" "}
+          <h2 className="card-title justify-center text-3xl mb-6">CodeForge</h2>{" "}
           {/* Added mb-6 */}
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="form-control">

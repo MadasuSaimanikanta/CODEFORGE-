@@ -55,6 +55,18 @@ export const logoutUser = createAsyncThunk(
   },
 );
 
+export const createDemoUser = createAsyncThunk(
+  "auth/demo",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axiosClient.post("/user/demo");
+      return response.data.user;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
 const authSlice = createSlice({
   name: "auth",
   initialState: {
@@ -131,6 +143,23 @@ const authSlice = createSlice({
       .addCase(logoutUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload?.message || "Something went wrong";
+        state.isAuthenticated = false;
+        state.user = null;
+      })
+      
+      // Demo User Cases
+      .addCase(createDemoUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(createDemoUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.isAuthenticated = !!action.payload;
+        state.user = action.payload;
+      })
+      .addCase(createDemoUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed to create demo account";
         state.isAuthenticated = false;
         state.user = null;
       });

@@ -3,6 +3,7 @@ const validate = require("../utils/validator");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const Submission = require("../models/submission");
+const redisClient = require("../config/redis");
 
 const register = async (req, res) => {
   try {
@@ -76,6 +77,14 @@ const logout = async (req, res) => {
     const { token } = req.cookies;
     const payload = jwt.decode(token);
 
+    // Delete demo account on logout
+    const user = req.result;
+    if (user?.isDemo) {
+      await User.findByIdAndDelete(user._id);
+      console.log("demo user")
+    }
+
+
     //I will add Token to Redis blockList at set expiry
     await redisClient.set(`token:${token}`, "Blocked");
     await redisClient.expireAt(`token:${token}`, payload.exp);
@@ -129,4 +138,63 @@ const deleteProfile = async (req, res) => {
   }
 };
 
-module.exports = { register, login, logout, adminRegister, deleteProfile };
+const createDemoUser = async (req, res) => {
+  try {
+    // Generate a unique demo identity
+    const randomId = Math.random().toString(36).substring(2, 10);
+
+    const firstName = `Demo_${randomId}`;
+    const emailId = `demo_${randomId}@codeforge.demo`;
+
+    // Generate a random password
+    const password = Math.random().toString(36).slice(-12);
+
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Demo account expires after 2 hours
+    const demoExpiresAt = new Date(Date.now() + 2 * 60 * 60 * 1000);
+
+    const user = await User.create({
+      firstName,
+      emailId,
+      password: hashedPassword,
+      role: "user",
+      isDemo: true,
+      demoExpiresAt,
+    });
+
+    // Create JWT using the same mechanism as normal login/register
+    const token = jwt.sign(
+      {
+        _id: user._id,
+        emailId: user.emailId,
+        role: user.role,
+      },
+      process.env.JWT_KEY,
+      {
+        expiresIn: 60 * 60,
+      }
+    );
+
+    const reply = {
+      firstName: user.firstName,
+      emailId: user.emailId,
+      _id: user._id,
+      role: user.role,
+    };
+
+    res.cookie("token", token, {
+      maxAge: 60 * 60 * 1000,
+    });
+
+    res.status(201).json({
+      user: reply,
+      message: "Demo account created successfully",
+    });
+  } catch (err) {
+    res.status(400).send("Error creating demo account: " + err.message);
+  }
+};
+
+module.exports = { register, login, logout, adminRegister, deleteProfile , createDemoUser };

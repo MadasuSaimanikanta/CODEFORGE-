@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, NavLink } from "react-router";
-import { registerUser } from "../authSlice";
+import { registerUser,loginUser,createDemoUser} from "../authSlice";
 
 const signupSchema = z.object({
   firstName: z.string().min(3, "Minimum character should be 3"),
@@ -34,13 +34,16 @@ function Signup() {
     dispatch(registerUser(data));
   };
 
+  const handleDemo = () => {
+    dispatch(createDemoUser());
+  };
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-base-200">
       {" "}
       {/* Added a light bg for contrast */}
       <div className="card w-96 bg-base-100 shadow-xl">
         <div className="card-body">
-          <h2 className="card-title justify-center text-3xl mb-6">Leetcode</h2>{" "}
+          <h2 className="card-title justify-center text-3xl mb-6">CodeForge</h2>{" "}
           {/* Added mb-6 for spacing */}
           <form onSubmit={handleSubmit(onSubmit)}>
             {/* First Name Field */}
@@ -153,6 +156,21 @@ function Signup() {
               >
                 {loading ? "Signing Up..." : "Sign Up"}
               </button>
+            </div>
+            <div>
+
+              <div className="divider">OR</div>
+
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  className={`btn btn-outline btn-primary w-full ${loading ? "loading" : ""}`}
+                  onClick={handleDemo}
+                  disabled={loading}
+                >
+                  🚀 Try Demo
+                </button>
+              </div>
             </div>
           </form>
           {/* Login Redirect */}
