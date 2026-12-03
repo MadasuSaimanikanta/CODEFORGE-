@@ -1,114 +1,217 @@
-# CodeForge
+# CodeForge — Online Coding Platform
 
-> A full-stack coding practice platform built for solving problems, writing code, and improving programming skills.
+> Practice programming, test solutions, and learn with AI-powered assistance.
 
-CodeForge is a full-stack coding platform inspired by LeetCode. It provides an interactive environment where users can solve programming problems, write and execute code, submit solutions, view their submission history, explore editorials and reference solutions, and get assistance from an AI-powered coding assistant.
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white) ![Gemini](https://img.shields.io/badge/AI-Google_Gemini-4285F4) ![AWS](https://img.shields.io/badge/Deployment-AWS_EC2-FF9900)
 
-The platform supports multiple programming languages and includes authentication and administrative functionality for managing coding problems.
+**[Live Application](http://coodeforge.duckdns.org/)**
 
-## 🚀 Live Demo
+CodeForge is a full-stack coding practice platform inspired by LeetCode. It brings problem discovery, an interactive code editor, multi-language execution, solution submissions, editorials and AI-powered assistance into a single learning environment.
 
-[![Try CodeForge](https://img.shields.io/badge/Try%20CodeForge-Live%20Demo-blue?style=for-the-badge)](http://coodeforge.duckdns.org/)
+Instead of switching between a problem website, a local editor and an AI chat application, users can write code, evaluate solutions and ask problem-specific questions within the same interface. Administrative functionality supports managing coding problems and editorial content.
 
-> **Demo access:** Use the demo account to explore CodeForge without creating a new account.
+The project explores end-to-end software engineering, including REST APIs, database persistence, authentication, external service integration, streaming responses and cloud deployment.
 
-<!-- ## 📸 Screenshots -->
+Developed by **Saimanikanta Madasu** as a developer portfolio project.
 
-## 🎯 Why CodeForge?
+---
 
-CodeForge brings problem solving, code execution, submissions, progress tracking,
-editorials, and AI-powered assistance into a single coding environment.
+## Live Demo
 
-The project was built to understand how a real-world full-stack application works,
-from authentication and REST APIs to external API integration, database management,
-AI streaming, and AWS deployment.
+[Explore CodeForge](http://coodeforge.duckdns.org/)
 
-## 🚀 Project Overview
+Use the demo account provided in the application to explore the platform without creating a new account. The documented deployment currently uses HTTP; avoid entering sensitive or reused credentials.
 
-This project is a full-stack web application designed to provide an online coding practice experience similar to LeetCode.
+## Features
 
-Users can:
-- Create an account and securely log in.
-- Browse and solve coding problems.
-- Write and execute code using an in-browser code editor.
-- Submit solutions and track solved problems.
-- View their coding progress.
-- Get AI-powered assistance while solving problems.
-- Communicate with the AI assistant through a streaming chat interface.
+### Coding Environment
 
-The application includes a separate frontend and backend and is deployed on AWS EC2.
+- Browse problems with descriptions, constraints and examples.
+- Write solutions using the Monaco Editor.
+- Execute code in supported programming languages through JDoodle.
+- Submit solutions, review submission history and track solved problems.
+- Explore editorials and reference solutions.
 
-## ✨ Features
+### AI Coding Assistant
 
-### 👤 User Authentication
-- User registration and login.
-- Secure password handling.
-- JWT-based authentication.
-- Protected routes for authenticated users.
-- User logout functionality.
+- Ask questions about the current coding problem or solution.
+- Use problem details and conversation history as context for Gemini responses.
+- Receive progressively streamed answers directly within the coding environment.
 
-### 💻 Coding Platform
-- Browse available coding problems.
-- View problem descriptions, constraints, and examples.
-- In-browser code editor powered by Monaco Editor.
-- Write and submit solutions directly from the platform.
-- Track problems solved by the user.
+### Authentication and User Progress
 
-### 🤖 AI Coding Assistant
-- Integrated AI-powered coding assistant using Google Gemini.
-- Get help while solving coding problems.
-- Ask questions about the problem or your code.
-- Receive responses progressively through streaming.
-- AI assistance is integrated directly into the coding environment.
+- Registration, login and logout with JWT-based authentication.
+- Cookie-based authenticated requests and Redis-backed token management.
+- Protected routes and user-associated solved-problem records.
+- API rate limiting.
 
-### 📊 User Progress
-- Track solved coding problems.
-- View personal problem-solving progress.
-- Problems solved are associated with the authenticated user.
+### Administration and Editorials
 
-### 🎨 Modern Web Interface
-- Responsive React-based frontend.
-- Interactive coding environment.
-- Real-time-style AI response streaming.
-- Clean and user-friendly interface.
+- Administrative functionality for managing coding problems.
+- Video editorial uploads through signed Cloudinary requests.
+- Persistent storage of editorial URLs and metadata.
 
-## 🛠️ Tech Stack
+## Technology Stack
 
-### Frontend
-- React.js
-- JavaScript
-- Redux Toolkit
-- React Router
-- React Hook Form
-- Zod
-- Axios
-- Monaco Editor
-- Tailwind CSS
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React.js, JavaScript, Vite, Tailwind CSS |
+| State and routing | Redux Toolkit, React Router |
+| Editor and forms | Monaco Editor, React Hook Form, Zod, Axios |
+| Backend | Node.js, Express.js, REST APIs |
+| Persistent storage | MongoDB, Mongoose |
+| Authentication and token storage | JWT, HTTP cookies, Redis |
+| Code execution | JDoodle API |
+| AI integration | Google Gemini API, `@google/genai`, streaming responses |
+| Media management | Cloudinary, signed direct uploads |
+| Deployment | AWS EC2, Nginx, PM2 |
+| Developer tools | Git, GitHub, Postman, npm, VS Code |
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT Authentication
-- REST APIs
+## System Architecture
 
-### AI Integration
-- Google Gemini API
-- `@google/genai`
-- Streaming AI responses
+```mermaid
+flowchart LR
+    U[User / Admin] --> F[React Frontend]
+    F <-->|REST API / streaming| B[Express Backend]
+    B <--> M[(MongoDB)]
+    B <--> R[(Redis)]
+    B <--> J[JDoodle API]
+    B <--> G[Google Gemini API]
+    B --> C[Cloudinary]
+    F -->|Signed video upload| C
+```
 
-### Deployment & Infrastructure
-- AWS EC2
-- Nginx
-- Git & GitHub
+The application follows a client-server architecture. The frontend handles the interactive coding experience, while the backend coordinates authentication, persistence, code execution and AI requests. External services handle specialized workloads rather than requiring the application server to implement its own code execution infrastructure, language model or video storage.
 
-### Development Tools
-- Visual Studio Code
-- Postman
-- npm
+## Production Deployment Architecture
 
-## 📁 Project Structure
+```mermaid
+flowchart TB
+    U[Browser] --> N
+    subgraph EC2[AWS EC2]
+        N[Nginx] -->|Static assets| F[React production build]
+        N -->|/api| B[Node.js / Express]
+        P[PM2] -.->|Process management| B
+    end
+    B <--> M[(Cloud MongoDB)]
+    B <--> R[(Cloud Redis)]
+    B <--> J[JDoodle]
+    B <--> G[Gemini]
+    B --> C[Cloudinary]
+    U -->|Signed direct upload| C
+```
+
+Nginx serves the React production build and forwards API requests to Express. PM2 manages the backend process. MongoDB, Redis and the external APIs operate outside the application instance.
+
+## Code Execution and Submission Workflow
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React / Monaco Editor
+    participant API as Express Backend
+    participant DB as MongoDB
+    participant JD as JDoodle API
+    User->>UI: Write and submit solution
+    UI->>API: Submit code
+    API->>DB: Save submission
+    API->>JD: Request code execution
+    JD-->>API: Execution result
+    API-->>UI: Return result
+    UI-->>User: Display result
+```
+
+JDoodle handles execution of user-submitted code. The backend coordinates submission persistence and external execution requests, while the frontend displays results and provides access to submission history.
+
+## AI Coding Assistant Workflow
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React Frontend
+    participant API as Express Backend
+    participant AI as Google Gemini
+    User->>UI: Ask a coding question
+    UI->>API: Question and conversation context
+    Note over API: Combine history, question and problem details
+    API->>AI: Generate response
+    loop Response chunks
+        AI-->>API: Generated content
+        API-->>UI: Stream content
+    end
+    UI-->>User: Display progressive answer
+```
+
+The assistant uses the current problem details, conversation history and new question to provide relevant coding assistance. Streaming allows the interface to display generated content before the complete response is available. AI assistance is separate from the JDoodle execution workflow; generated explanations are not execution results.
+
+## Authentication and Session Management
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React Frontend
+    participant API as Express Backend
+    participant R as Redis
+    User->>UI: Register or log in
+    UI->>API: Authentication request
+    API->>API: Generate JWT after authentication
+    API->>R: Store token
+    API-->>UI: Set authentication cookie
+    UI->>API: Protected request with cookie
+    API->>API: Validate JWT
+    API-->>UI: Authorized response
+```
+
+JWTs are sent through HTTP cookies and stored in Redis for token and session management. Protected routes validate authenticated requests. Rate limiting provides an additional mechanism for controlling request frequency.
+
+## Signed Video Upload Workflow
+
+```mermaid
+sequenceDiagram
+    actor Admin
+    participant UI as React Frontend
+    participant API as Express Backend
+    participant C as Cloudinary
+    participant DB as MongoDB
+    Admin->>UI: Select editorial video
+    UI->>API: Request upload signature
+    API-->>UI: Signed upload parameters
+    UI->>C: Upload video directly
+    C-->>UI: Video URL and metadata
+    UI->>API: Save editorial metadata
+    API->>DB: Persist video information
+    API-->>UI: Success response
+```
+
+The backend generates the upload signature, but the browser transfers the video directly to Cloudinary. This avoids routing large video payloads through Express. MongoDB stores the resulting media URL and metadata rather than the video itself.
+
+## Data Storage
+
+| Service | Responsibility |
+| --- | --- |
+| MongoDB | Users, coding problems, submissions, solved-problem information and editorial metadata |
+| Redis | JWT token storage and session management |
+| Cloudinary | Editorial video and media storage |
+
+## Engineering Highlights
+
+| Design decision | Purpose |
+| --- | --- |
+| External code execution | Delegate execution of submitted programs to JDoodle instead of running them directly in Express. |
+| Context-aware AI assistance | Include problem details and conversation history in Gemini requests. |
+| Streaming responses | Display AI-generated content progressively. |
+| Redis-backed token management | Maintain server-side token information alongside JWT authentication. |
+| Signed direct media uploads | Avoid transferring video payloads through the application backend. |
+| Reverse proxy and process management | Separate static asset serving and API routing through Nginx, with PM2 managing the backend. |
+
+## Security Considerations
+
+The documented implementation includes JWT authentication, protected routes, password handling, rate limiting and server-generated Cloudinary upload signatures. Keep API credentials and database secrets on the backend and outside version control.
+
+The documented live URL uses HTTP. HTTPS should be configured before using the deployment for sensitive credentials or production user data. These mechanisms are not a substitute for a security audit.
+
+## Project Structure
+
 
 ```text
 CODEFORGE/
@@ -145,142 +248,8 @@ CODEFORGE/
 │
 └── README.md
 ```
-## 🏗️ Architecture & How It Works
+## Getting Started
 
-### System Architecture
-
-```text
-                         ┌──→ MongoDB
-                         │
-User → React Frontend → Node.js + Express Backend
-                         │
-                         ├──→ Redis
-                         │
-                         ├──→ JDoodle API
-                         │
-                         ├──→ Google Gemini API
-                         │
-                         └──→ Cloudinary
-```
-
-The application follows a **client-server architecture**.The React frontend communicates with the Node.js and Express backend through REST APIs. The backend handles authentication, coding problems, code submissions, code execution, and AI assistance.
-
-- **MongoDB:** Stores user data, coding problems, submissions, and application data.
-- **Redis:** Stores JWT tokens for authentication and session management.
-- **JDoodle:** Executes user-submitted code.
-- **Google Gemini:** Provides AI-powered coding assistance.
-- **Cloudinary:** Stores and serves problem editorial videos and other media.
-
-### 💻 Code Submission Flow
-
-```text
-Write Code
-    ↓
-React Frontend
-    ↓
-Node.js + Express Backend
-    ↓
-Save Submission in MongoDB
-    ↓
-JDoodle API
-    ↓
-Code Execution
-    ↓
-Execution Result
-    ↓
-React Frontend
-```
-
-When a user submits code, the backend saves the submission in MongoDB and sends the code to JDoodle for execution. The execution result is then returned to the frontend.
-
-### 🤖 AI Assistant Flow
-
-```text
-User Question
-      ↓
-React Frontend
-      ↓
-Node.js + Express Backend
-      ↓
-Conversation History
-      +
-New User Question
-      +
-Problem Details
-      ↓
-Google Gemini API
-      ↓
-Streaming Response
-      ↓
-React Frontend
-```
-
-The backend sends the conversation history, the user's new question, and the current problem details to Google Gemini. The AI response is streamed progressively to the frontend.
-
-### 🎥 Video Editorial Upload Flow
-
-```text
-Admin
- ↓
-React Frontend
- ↓
-Request Upload Signature
- ↓
-Node.js + Express Backend
- ↓
-Generate Upload Signature
- ↓
-React Frontend
- ↓
-Cloudinary
- ↓
-Direct Video Upload
- ↓
-Video URL + Metadata
- ↓
-React Frontend
- ↓
-Node.js + Express Backend
- ↓
-MongoDB
- ↓
-Save Video Metadata
- ↓
-Success Response
- ↓
-React Frontend
-```
-
-The backend generates a secure upload signature and provides it to the frontend. The frontend then uploads the video directly to **Cloudinary** using the signature, avoiding the need to transfer the video through the backend. After a successful upload, the frontend sends the video metadata and Cloudinary URL to the backend, which stores the information in MongoDB and returns a success response.
-
-### 🔐 Authentication Flow
-
-```text
-User
- ↓
-Signup / Login
- ↓
-React Frontend
- ↓
-Node.js + Express Backend
- ↓
-Generate JWT
- ↓
-Store JWT in Redis
- ↓
-Send JWT through HTTP Cookie
- ↓
-Authenticated Requests
- ↓
-Backend Validates JWT
- ↓
-Protected Routes
-```
-
-**JWT-based authentication** is used to protect user-specific routes. The JWT is stored in **Redis** and sent to the browser through an HTTP cookie. The browser automatically sends the cookie with authenticated requests, allowing the backend to validate the user's session.
-
-
-## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -315,14 +284,16 @@ npm install
 
 ### Run the Application
 
-Start the backend:
+Configure the backend environment variables described below before starting either service.
+
+From the repository root, start the backend:
 
 ```bash
 cd Backend
 npm start
 ```
 
-Start the frontend in a separate terminal:
+From the repository root, start the frontend in a separate terminal:
 
 ```bash
 cd Frontend
@@ -333,7 +304,7 @@ The frontend will run using Vite, while the backend runs on the configured Node.
 
 > **Note:** MongoDB and Redis are cloud-based services, so no local installation is required. Environment variables must be configured before starting the backend.
 
-## 🔐 Environment Variables
+## Environment Variables
 
 The backend uses environment variables to securely configure the database, authentication, external APIs, and cloud services.
 
@@ -367,71 +338,53 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
 > **Security:** Never commit `.env` files or API keys, passwords, database credentials, or other secrets to GitHub.
 
-## ☁️ Deployment & Infrastructure
+## External Service Configuration
 
-The application is deployed on an **AWS EC2 instance**. Nginx is used as a reverse proxy and to serve the React production build, while PM2 manages the Node.js backend process.
+Configure the services required by the backend before running the application:
 
-### Deployment Architecture
+| Service | Configuration required |
+| --- | --- |
+| MongoDB | Database connection string |
+| Redis | Cloud Redis access and password; check the connection configuration in the backend |
+| JDoodle | API client ID and client secret |
+| Google Gemini | API key |
+| Cloudinary | Cloud name, API key and API secret |
 
-```text
-                         AWS EC2
-                            │
-                     ┌──────▼──────┐
-                     │    Nginx    │
-                     └──────┬──────┘
-                            │
-              ┌─────────────┴─────────────┐
-              ▼                           ▼
-      React Frontend             Node.js + Express
-                                        │
-                  ┌─────────────────────┼─────────────────────┐
-                  ▼                     ▼                     ▼
-               MongoDB                Redis            External APIs
-                                                          │
-                                             ┌────────────┼────────────┐
-                                             ▼            ▼            ▼
-                                          JDoodle      Gemini      Cloudinary
+Use the environment variable names listed above. Check the frontend API configuration and backend service settings for your local environment.
 
-                              PM2
-                               │
-                               └── Manages Node.js + Express
+## Production Build
+
+From the repository root, build the Vite frontend:
+
+```bash
+cd Frontend
+npm run build
 ```
 
-### Deployment Components
+The documented deployment serves the frontend production build through Nginx and runs the Node.js backend under PM2. Configure the reverse proxy and backend environment for your own server before deploying.
 
-- **AWS EC2** → Hosts the frontend and backend application.
-- **Nginx** → Serves the React production build and forwards `/api` requests to the backend.
-- **PM2** → Manages and keeps the Node.js backend process running.
-- **MongoDB** → Cloud database for persistent application data.
-- **Redis** → Cloud service used for JWT token storage and session management.
-- **JDoodle** → External code execution service.
-- **Google Gemini** → External AI service for the coding assistant.
-- **Cloudinary** → Cloud-based media storage and management.
+## Project Limitations
 
-### Production Request Flow
+- Code execution and AI assistance depend on external API availability and usage limits.
+- AI-generated explanations may contain mistakes; verify solutions using execution results and independent reasoning.
+- Supported programming languages depend on the current execution integration.
+- The documented deployment uses HTTP; HTTPS remains a recommended improvement.
+- No load-test results or independent security assessment are claimed.
 
-```text
-User
- ↓
-AWS EC2
- ↓
-Nginx
- ├──→ React Frontend
- │
- └──→ /api → Node.js + Express Backend
-                    │
-                    ├──→ MongoDB
-                    ├──→ Redis
-                    ├──→ JDoodle
-                    ├──→ Google Gemini
-                    └──→ Cloudinary
-```
+## Future Improvements
 
-Nginx handles incoming requests, serves the React production build, and forwards `/api` requests to the Node.js backend. **PM2** manages the backend process to keep the application running reliably.
+- Timed coding contests, rankings and leaderboards.
+- More detailed user progress and performance analytics.
+- Enhanced context-aware AI hints and code analysis.
+- Additional supported programming languages.
+- HTTPS for the documented deployment.
 
-## 🔮 Future Improvements
+## Developer
 
-- 🏆 **Coding Contests** — Add timed coding contests with rankings and leaderboards.
-- 📊 **User Dashboard** — Provide detailed statistics, solved-problem history, progress tracking, and performance insights.
-- 🤖 **Enhanced AI Assistance** — Improve AI support with more context-aware hints, explanations, and code analysis.
-- 💻 **More Programming Languages** — Expand code execution support to additional programming languages.
+**Saimanikanta Madasu**
+
+[GitHub](https://github.com/MadasuSaimanikanta) · [LinkedIn](https://www.linkedin.com/in/saimanikanta-madasu/)
+
+## Disclaimer
+
+CodeForge is a developer portfolio project inspired by online coding practice platforms. It is not affiliated with LeetCode. External services are subject to their own terms, availability and usage limits.
